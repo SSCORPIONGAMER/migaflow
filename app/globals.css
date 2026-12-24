@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+:root {
+  /* Sistema visual unificado (referencia /taller) */
+  --app-header: #0f172a;
+  --app-header-text: #ffffff;
+  --app-header-muted: #94a3b8;
+  --app-bg: #f1f5f9;
+  --app-surface: #ffffff;
+  --app-surface-muted: #f8fafc;
+  --app-border: #cbd5e1;
+  --app-ink: #0f172a;
+  --app-muted: #475569;
+  --app-accent: #d97706;
+  --app-accent-hover: #b45309;
+
+  /* Colores semánticos estrictos */
+  --semantic-danger: #dc2626;
+  --semantic-warning: #d97706;
+  --semantic-success: #059669;
+  --semantic-neutral: #334155;
+}
+
+html,
+body {
+  background-color: var(--app-bg);
+  color: var(--app-ink);
+  font-feature-settings: "ss01" on, "cv01" on;
+}
+
+/* Botón numérico y range limpios en móvil */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  opacity: 1;
+}
+
+/* Impresión limpia de ficha única en /taller (@media print) */
+@media print {
+  @page {
+    size: auto;
+    margin: 10mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-single-ticket {
+    display: block !important;
+    width: 100% !important;
+    border: 1.5px solid #0f172a !important;
+    border-radius: 8px !important;
+    padding: 16px !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
